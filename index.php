@@ -19,6 +19,13 @@ $title = 'Strong Password Generator';
 
 require_once './functions.php';
 
+if ($newPassword != '') {
+    session_start();
+
+    $_SESSION['new_password'] = $newPassword;
+
+    header('Location: ./result.php');
+}
 ?>
 
 <!DOCTYPE html>
@@ -47,14 +54,15 @@ require_once './functions.php';
         <br>
         <button class='btn btn-outline-primary mt-5 mb-3'>Genera Password</button>
     </form>
-<?php
-if ($newPassword != '') {
+
+    <?php
+    if ($newPassword != '') {
+        ?>
+    <h3 class='my-5'>La tua password di <?php $_GET['length'] ?> caratteri randomica è :</h3>
+    <p><b><?php echo $_SESSION['new_password'] ?></b></p>
+    <?php
+    }
     ?>
-    <h3 class='my-5'>La tua password di randomica<?php $_GET['length'] ?> caratteri è :</h3>
-    <p><b><?php echo $newPassword ?></b></p>
-<?php
-}
-?>
 </div>
 
     

@@ -23,4 +23,8 @@ if (isset($_GET['length'])) {
     }
 }
 
+session_start();
+
+$_SESSION['new_password'] = $newPassword;
+
 ?>
