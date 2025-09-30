@@ -51,8 +51,51 @@ if ($newPassword != '') {
         min='8'
         max='20'>
         <label class='mt-3' for="length">Lunghezza della password</label>
+        <!-- Checkbox zone -->
+        <div class='d-flex justify-content-center'>
+            <!-- Uppercase -->
+            <div class='px-3 pt-3'>
+                <input 
+                id='uppercase' 
+                name='uppercase' 
+                type="checkbox">
+                <label for="uppercase">
+                    Lettere maiuscole
+                </label>
+            </div>
+            <!-- Lowercase -->
+            <div class='px-3 pt-3'>
+                <input 
+                id='lowercase' 
+                name='lowercase' 
+                type="checkbox">
+                <label for="lowercase">
+                    Lettere minuscole
+                </label>
+            </div>
+            <!-- Numbers -->
+            <div class='px-3 pt-3'>
+                <input
+                id='numbers'  
+                name='numbers'  
+                type="checkbox">
+                <label for="numbers">
+                    Numeri
+                </label>
+            </div>
+            <!-- Special Character -->
+            <div class='px-3 pt-3'>
+                <input 
+                id='specialCharacters' 
+                name='specialCharacters' 
+                type="checkbox">
+                <label for="specialCharacters">
+                    Caratteri speciali
+                </label>
+            </div>
+        </div>
         <br>
-        <button class='btn btn-outline-primary mt-5 mb-3'>Genera Password</button>
+        <button class='btn btn-outline-primary mt-1 mb-3'>Genera Password</button>
     </form>
 
     <?php

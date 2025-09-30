@@ -9,8 +9,28 @@ if (isset($_GET['length'])) {
     $lowercase = 'abcdefghijklmnopqrstuvwxyz';
     $numbers = '0123456789';
     $specialCharacters = '!@#$%^&*()-_=+\|?/<>';
-    // Tutti le 4 variabili di caratteri insieme
-    $totalCharacters = $uppercase . $lowercase . $numbers . $specialCharacters;
+
+    $totalCharacters = '';
+
+    // Controllo se i vari checkbox sono selezionati (uppercase)
+    if (isset($_GET['uppercase']) && $_GET['uppercase'] == 'on') {
+        $totalCharacters .= $uppercase;
+    }
+
+    // Controllo se i vari checkbox sono selezionati (lowercase)
+    if (isset($_GET['lowercase']) && $_GET['lowercase'] == 'on') {
+        $totalCharacters .= $lowercase;
+    }
+
+    // Controllo se i vari checkbox sono selezionati (numbers)
+    if (isset($_GET['numbers']) && $_GET['numbers'] == 'on') {
+        $totalCharacters .= $numbers;
+    }
+
+    // Controllo se i vari checkbox sono selezionati (specialCharacters)
+    if (isset($_GET['specialCharacters']) && $_GET['specialCharacters'] == 'on') {
+        $totalCharacters .= $specialCharacters;
+    }
 
     // Funzione per generare la password
     for ($i = 0; $i < $_GET['length']; $i++) {
